@@ -60,30 +60,29 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("notesDock").hid
 {const sv=showView;showView=function(v){if(v!=="lesson")dockClose(true);sv(v)}}
 
  
-let jTab="own";const cgOpen=new Set();
-function openJour(t){jTab=t;showView("journal")}
-$("jTabs").querySelectorAll("button").forEach(b=>b.onclick=()=>openJour(b.dataset.j));
-{const old=renderJournal;renderJournal=function(){old();
- $("jTabs").querySelectorAll("button").forEach(b=>{const on=b.dataset.j===jTab;b.setAttribute("aria-pressed",on);b.classList.toggle("on",on)});
- $("jOwn").hidden=jTab!=="own";$("jLec").hidden=jTab!=="lec";if(jTab==="lec")renderLec()}}
+const cgOpen=new Set(),csShut=new Set();
+function openJour(){showView("journal")}
+renderJournal=function(){renderLec()};
 $("cSearch").oninput=()=>renderLec();
 function renderLec(){
- if(jTab!=="lec")return;const q=normQ($("cSearch").value.trim()),m=new Map();
+ const q=normQ($("cSearch").value.trim()),m=new Map();
  D().lnotes.forEach(n=>{if(!m.has(n.lesson))m.set(n.lesson,[])});
  const secs=new Map();
  [...m.keys()].map(id=>({id,a:lessonById(id)})).sort((x,y)=>(x.a?x.a.s*1e3+x.a.i:1e6)-(y.a?y.a.s*1e3+y.a.i:1e6)).forEach(({id,a})=>{
   const name=a?a.l.title:"Лекция больше не в программе",all=notesOf(id),hit=!q||normQ(name).includes(q)?all:all.filter(n=>normQ(n.t).includes(q));
   if(!hit.length)return;const k=a?a.sec.title:"Другие лекции";if(!secs.has(k))secs.set(k,[]);secs.get(k).push({id,a,name,all,hit})});
- $("cGroups").innerHTML=secs.size?[...secs].map(([t,l])=>`<section class="cs"><div class="cs-h"><h3>${esc(t)}</h3><span>${notesN(l.reduce((x,g)=>x+g.all.length,0))}</span></div><div class="cs-g">${l.map(g=>{
+ const GO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.5 18.5 12 13 17.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+ $("cGroups").innerHTML=secs.size?[...secs].map(([t,l])=>{const shut=!q&&csShut.has(t);return`<section class="cs${shut?" shut":""}"><button type="button" class="cs-h" data-sec="${esc(t)}" aria-expanded="${!shut}"><h3>${esc(t)}</h3><span>${notesN(l.reduce((x,g)=>x+g.all.length,0))}</span><i aria-hidden="true"></i></button>${shut?"":`<div class="cs-g">${l.map(g=>{
    const open=!!q||cgOpen.has(g.id)||g.all.some(n=>D().drafts["e:"+n.id]!==undefined),upd=g.all.reduce((x,n)=>n.upd>x?n.upd:x,""),last=g.all.find(n=>n.upd===upd);
-   return`<article class="cg pcard${open?" open":""}" data-l="${g.id}">${g.a&&g.a.l.topic?`<small class="cg-k">${esc(g.a.l.topic)}</small>`:""}<h4 class="cg-t">${hl(g.name,q)}</h4>
-    <p class="cg-m">${notesN(g.all.length)} · изменено ${fmtDT(upd)}${q&&g.hit.length<g.all.length?` · найдено: ${g.hit.length}`:""}</p>
-    ${open?`<ul class="nk-l">${g.hit.map(n=>noteHTML(n,q)).join("")}</ul>`:`<p class="cg-p">${esc(last.t)}</p>`}
-    <div class="drow"><button type="button" class="btn sm" data-o aria-expanded="${open}">${open?"Свернуть заметки":"Открыть заметки"}</button>${g.a?'<button type="button" class="btn ghost sm" data-go>Перейти к лекции</button>':""}</div></article>`}).join("")}</div></section>`).join("")
+   return`<article class="cg${open?" open":""}" data-l="${g.id}"><span class="cg-n">${g.a?g.a.i:"—"}</span><div class="cg-b"><button type="button" class="cg-t" data-o aria-expanded="${open}">${hl(g.name,q)}</button>
+    ${open?"":`<p class="cg-p">${esc(last.t)}</p>`}<p class="cg-m">${notesN(g.all.length)} · изменено ${fmtDT(upd)}${q&&g.hit.length<g.all.length?` · найдено: ${g.hit.length}`:""}</p>
+    ${open?`<ul class="nk-l">${g.hit.map(n=>noteHTML(n,q)).join("")}</ul>`:""}</div>${g.a?`<button type="button" class="cg-go" data-go aria-label="Перейти к лекции" title="Перейти к лекции">${GO}</button>`:""}</article>`}).join("")}</div>`}</section>`}).join("")
   :`<div class="emptyq"><b>${q?"Ничего не нашлось":"Конспектов пока нет"}</b>${q?"Попробуй другое слово.":"Открой любую лекцию и нажми «Мои заметки»."}</div>`;
- $("cGroups").querySelectorAll("[data-o]").forEach(b=>b.hidden=!!q);notesFit($("cGroups"))}
-$("cGroups").addEventListener("click",e=>{const g=e.target.closest(".cg"),b=e.target.closest("button");if(!g||!b)return;const id=g.dataset.l;
+ notesFit($("cGroups"))}
+$("cGroups").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.hasAttribute("data-sec")){if($("cSearch").value.trim())return;const t=b.dataset.sec;csShut.has(t)?csShut.delete(t):csShut.add(t);renderLec();const x=[...$("cGroups").querySelectorAll("[data-sec]")].find(y=>y.dataset.sec===t);if(x)x.focus();return}
+ const g=e.target.closest(".cg");if(!g)return;const id=g.dataset.l;
  if(b.hasAttribute("data-go")){const a=lessonById(id);openLesson(a.s,a.i)}
- else if(b.hasAttribute("data-o")){if(g.classList.contains("open")){if(D().lnotes.some(n=>n.lesson===id&&(x=>x!==undefined&&x!==n.t)(D().drafts["e:"+n.id]))){toast("Сначала сохрани или отмени правку");return}cgOpen.delete(id);D().lnotes.forEach(n=>{if(n.lesson===id&&D().drafts["e:"+n.id]===n.t)delete D().drafts["e:"+n.id]})}else cgOpen.add(id);
+ else if(b.hasAttribute("data-o")){if($("cSearch").value.trim())return;if(g.classList.contains("open")){if(D().lnotes.some(n=>n.lesson===id&&(x=>x!==undefined&&x!==n.t)(D().drafts["e:"+n.id]))){toast("Сначала сохрани или отмени правку");return}cgOpen.delete(id);D().lnotes.forEach(n=>{if(n.lesson===id&&D().drafts["e:"+n.id]===n.t)delete D().drafts["e:"+n.id]})}else cgOpen.add(id);
   renderLec();const x=$("cGroups").querySelector(`[data-l="${id}"] [data-o]`);if(x)x.focus()}});
 addEventListener("resize",()=>{if(S){if(!$("notesDock").hidden)notesFit($("nkList"));else if(!$("jLec").hidden)notesFit($("cGroups"))}});

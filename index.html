@@ -11,8 +11,8 @@
 <meta name="format-detection" content="telephone=no">
 <title>Del’ Sol’ Tarot · Библиотека</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="theme.css?v=36701f3e">
-<link rel="stylesheet" href="app.css?v=36701f3e">
+<link rel="stylesheet" href="theme.css?v=63134f0c">
+<link rel="stylesheet" href="app.css?v=63134f0c">
 
 <header class="top"><div class="wrap">
   <div class="logo"><svg class='sunlogo' viewBox='-62 -62 124 124' aria-hidden='true'><defs><radialGradient id='sg1' cx='35%' cy='30%'><stop offset='0' stop-color='#fbe6a6'/><stop offset='.55' stop-color='#d9ad4f'/><stop offset='1' stop-color='#a57a28'/></radialGradient></defs>
@@ -149,8 +149,8 @@
 
 
 
-<link rel="stylesheet" href="chats.css?v=36701f3e">
-<link rel="stylesheet" href="demo/css/demo.css?v=36701f3e">
+<link rel="stylesheet" href="chats.css?v=63134f0c">
+<link rel="stylesheet" href="demo/css/demo.css?v=63134f0c">
 <section class="view" id="v-mchats" hidden>
   <div class="mchats-wrap">
     <aside class="mchats-list mch-panel">
@@ -216,7 +216,7 @@
  <div class="scene" role="img" aria-label="Зал с открытыми дверями, солнцем и луной"><button type="button" class="scene-go" id="sceneGo" aria-label="Начать путь"></button></div>
  <div class="scene-tiles">
   <button type="button" class="stile" data-sv="learn" style="--i:0" aria-label="Обучение"></button>
-  <button type="button" class="stile" data-sv="deck" style="--i:1" aria-label="Практика"></button>
+  <button type="button" class="stile" data-sv="deck" style="--i:1" aria-label="Колода"></button>
   <button type="button" class="stile" data-sv="spreads" style="--i:2" aria-label="Расклады"></button>
   <button type="button" class="stile" data-sv="journal" style="--i:3" aria-label="Журнал"></button>
  </div>
@@ -259,7 +259,7 @@
 
 <section class="view" id="v-deck" hidden>
   <div class="sech">
-    <div><div class="lab"><i></i>Практика</div><h2>Живая <em>колода</em></h2></div>
+    <div><div class="lab"><i></i>Колода</div><h2>Живая <em>колода</em></h2></div>
     <p>Все 78 карт открыты. У каждой есть описание и место для твоих заметок: чем чаще возвращаешься к карте, тем точнее она говорит с тобой.</p>
   </div>
   <div class="dm-deckbar"><div class="cats" id="deckSuits" role="group" aria-label="Масти"></div></div>
@@ -272,12 +272,10 @@
 <section class="view" id="v-journal" hidden>
   <div class="sech">
     <div><div class="lab"><i></i>Журнал</div><h2>Мои <em>заметки</em></h2></div>
-    <p>Личные записи о картах и конспекты лекций в одном месте. Всё можно дочитать, дописать и исправить прямо здесь.</p>
+    
   </div>
-  <div class="cats" id="jTabs" role="group" aria-label="Подразделы журнала"><button type="button" class="cat on" data-j="own" aria-pressed="true">Личные записи</button><button type="button" class="cat" data-j="lec" aria-pressed="false">Конспекты лекций</button></div>
-  <div id="jOwn"><div class="jtop"><div class="fld"><label for="jSearch">Поиск</label><input id="jSearch" placeholder="Карта или слово из заметки" autocomplete="off"></div><button class="btn" id="jDay" type="button">Практика дня</button></div>
-  <div class="jlist" id="jList"></div></div>
-  <div id="jLec" hidden><div class="jtop"><div class="fld"><label for="cSearch">Поиск</label><input id="cSearch" placeholder="Лекция или слово из заметки" autocomplete="off"></div></div><div id="cGroups"></div></div>
+  <div hidden aria-hidden="true"><input id="jSearch" tabindex="-1"><button id="jDay" type="button" tabindex="-1"></button><div id="jList"></div></div>
+  <div id="jLec"><div class="jtop"><div class="fld dm-find"><label for="cSearch">Поиск</label><input id="cSearch" placeholder="Найти в своих конспектах…" autocomplete="off"><svg class="dm-loupe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></div></div><div id="cGroups"></div></div>
 </section>
 
 
@@ -416,7 +414,6 @@
   <div class="fresh-grid" id="freshGrid"></div>
 </section>
 <section class="view" id="v-secrets" hidden><div id="secBody"></div></section>
-<section class="view" id="v-casket" hidden><div id="casketBox"></div></section>
 </main>
 
 
@@ -626,39 +623,41 @@
 <aside id="notesDock" hidden aria-labelledby="nkH"><header><div><h3 id="nkH">Мои заметки</h3><p id="nkTitle"></p></div><button type="button" class="dx" id="nkClose" aria-label="Закрыть заметки">×</button></header>
 <ul class="nk-l" id="nkList" tabindex="-1"></ul>
 <div class="nk-new"><textarea id="nkNew" aria-label="Новая заметка" placeholder="Новая заметка к этой лекции…"></textarea><p class="ferr" id="nkErr" hidden>Сначала напиши заметку.</p><button type="button" class="btn" id="nkAdd">Добавить заметку</button></div></aside>
+<div class="dlg" id="vecDlg" hidden role="dialog" aria-modal="true" aria-labelledby="vecT"><div class="dbox paybox dm-vecbox"><div class="dm-dh"><h3 id="vecT">Твой вектор знаний</h3><button class="dx" type="button" data-x="vecDlg" aria-label="Закрыть">×</button></div><div id="vecBody"></div></div></div>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="demo/js/guard.js?v=36701f3e"></script>
-<script src="demo/data/library.js?v=36701f3e"></script>
-<script src="demo/data/fresh.js?v=36701f3e"></script>
-<script src="demo/data/cards.js?v=36701f3e"></script>
-<script src="demo/data/story.js?v=36701f3e"></script>
-<script src="demo/data/person.js?v=36701f3e"></script>
-<script src="demo/data/notes.js?v=36701f3e"></script>
+<script src="demo/js/guard.js?v=63134f0c"></script>
+<script src="demo/data/library.js?v=63134f0c"></script>
+<script src="demo/data/fresh.js?v=63134f0c"></script>
+<script src="demo/data/cards.js?v=63134f0c"></script>
+<script src="demo/data/story.js?v=63134f0c"></script>
+<script src="demo/data/person.js?v=63134f0c"></script>
+<script src="demo/data/notes.js?v=63134f0c"></script>
 
-<script src="js/i18n/format.js?v=36701f3e"></script>
-<script src="js/ui/dom.js?v=36701f3e"></script>
-<script src="js/domain/content.js?v=36701f3e"></script>
-<script src="js/domain/rules.js?v=36701f3e"></script>
-<script src="js/data/store.js?v=36701f3e"></script>
-<script src="demo/js/seed.js?v=36701f3e"></script>
-<script src="js/data/sb-client.js?v=36701f3e"></script>
-<script src="js/data/sync.js?v=36701f3e"></script>
-<script src="js/ui/shell.js?v=36701f3e"></script>
-<script src="js/ui/student.js?v=36701f3e"></script>
-<script src="js/ui/spreads.js?v=36701f3e"></script>
-<script src="js/ui/chat.js?v=36701f3e"></script>
-<script src="js/ui/master.js?v=36701f3e"></script>
-<script src="js/ui/glue.js?v=36701f3e"></script>
-<script src="demo/js/core.js?v=36701f3e"></script>
-<script src="demo/js/player.js?v=36701f3e"></script>
-<script src="demo/js/library.js?v=36701f3e"></script>
-<script src="demo/js/home.js?v=36701f3e"></script>
-<script src="demo/js/cabinet.js?v=36701f3e"></script>
-<script src="demo/js/secrets.js?v=36701f3e"></script>
-<script src="demo/js/practice.js?v=36701f3e"></script>
-<script src="demo/js/notes.js?v=36701f3e"></script>
-<script src="demo/js/panel.js?v=36701f3e"></script>
-<script src="js/ui/boot.js?v=36701f3e"></script>
+<script src="js/i18n/format.js?v=63134f0c"></script>
+<script src="js/ui/dom.js?v=63134f0c"></script>
+<script src="js/domain/content.js?v=63134f0c"></script>
+<script src="js/domain/rules.js?v=63134f0c"></script>
+<script src="js/data/store.js?v=63134f0c"></script>
+<script src="demo/js/seed.js?v=63134f0c"></script>
+<script src="js/data/sb-client.js?v=63134f0c"></script>
+<script src="js/data/sync.js?v=63134f0c"></script>
+<script src="js/ui/shell.js?v=63134f0c"></script>
+<script src="js/ui/student.js?v=63134f0c"></script>
+<script src="js/ui/spreads.js?v=63134f0c"></script>
+<script src="js/ui/chat.js?v=63134f0c"></script>
+<script src="js/ui/master.js?v=63134f0c"></script>
+<script src="js/ui/glue.js?v=63134f0c"></script>
+<script src="demo/js/core.js?v=63134f0c"></script>
+<script src="demo/js/player.js?v=63134f0c"></script>
+<script src="demo/js/library.js?v=63134f0c"></script>
+<script src="demo/js/home.js?v=63134f0c"></script>
+<script src="demo/js/cabinet.js?v=63134f0c"></script>
+<script src="demo/js/vector.js?v=63134f0c"></script>
+<script src="demo/js/secrets.js?v=63134f0c"></script>
+<script src="demo/js/practice.js?v=63134f0c"></script>
+<script src="demo/js/notes.js?v=63134f0c"></script>
+<script src="demo/js/panel.js?v=63134f0c"></script>
+<script src="js/ui/boot.js?v=63134f0c"></script>
 
 </html>

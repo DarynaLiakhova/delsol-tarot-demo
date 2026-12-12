@@ -4,7 +4,7 @@ let demoResetting=false;
 {const old=persist;persist=function(){if(!demoResetting)old()}}
 function demoReset(){demoResetting=true;try{demoStore.clear();demoSession.clear();history.replaceState(null,"")}catch(e){}location.replace(location.pathname)}
 
-const ART={globe:"demo/assets/card1.webp",sun:"demo/assets/card2.webp",cards:"demo/assets/card3.webp",crystal:"demo/assets/card4.webp",heart:"demo/assets/card5.webp",path:"demo/assets/card6.webp",moon:"demo/assets/card7.webp",eye:"assets/st1p.jpg"};
+const ART={sunMirror:"demo/assets/gift-sun-mirror.svg",sunOrbit:"demo/assets/gift-sun-orbit.svg",sunBloom:"demo/assets/gift-sun-bloom.svg",globe:"demo/assets/card1.webp",sun:"demo/assets/card2.webp",cards:"demo/assets/card3.webp",crystal:"demo/assets/card4.webp",heart:"demo/assets/card5.webp",path:"demo/assets/card6.webp",moon:"demo/assets/card7.webp",eye:"assets/st1p.jpg"};
 const artBg=a=>`background-image:url(${typeof a==="number"?`demo/assets/card${a}.webp`:ART[a]||ART.sun})`;
 const nbsp=n=>Number(n).toLocaleString("ru-RU").replace(/\s/g," ");
 const rubl=n=>nbsp(n)+" ₽";
@@ -17,12 +17,12 @@ function findLesson(t){for(const s of DB.program){const i=s.lessons.findIndex(l=
 let navMove=false,navBoot=true;
 function navGo(st){navMove=true;
  document.querySelectorAll(".dlg").forEach(d=>{if(!d.hidden)DDLG.includes(d.id)?closeD(d.id):closeDlg(d.id)});
- try{if(st.v==="lesson")openLesson(...st.l);else if(st.v==="profile")openCab(st.c);else if(st.v==="journal")openJour(st.c||"own");else{if(st.v==="path")panelStage=st.p;showView(st.v)}}finally{navMove=false}}
+ try{if(st.v==="lesson")openLesson(...st.l);else if(st.v==="profile")openCab(st.c);else if(st.v==="journal")openJour();else{if(st.v==="path")panelStage=st.p;showView(st.v)}}finally{navMove=false}}
 function navSave(v){
  if(demoResetting)return;const old=history.state&&history.state.v?history.state:null;
  if(navBoot){navBoot=false;if(old&&v==="home"&&old.v!=="home"){setTimeout(()=>navGo(old));return}}
  if(navMove)return;
- const st={v,l:v==="lesson"?[L_stage,L_idx]:null,c:v==="profile"?cabTab:v==="journal"?jTab:null,p:panelStage};
+ const st={v,l:v==="lesson"?[L_stage,L_idx]:null,c:v==="profile"?cabTab:null,p:panelStage};
  if(old&&old.v===v&&String(old.l)===String(st.l)&&old.c===st.c)return;
  history[old?"pushState":"replaceState"](st,"")}
 addEventListener("popstate",e=>{if(S&&e.state&&e.state.v)navGo(e.state)});
@@ -36,7 +36,7 @@ const DVIEW={};
 openPay=function(){["fdlg","qdlg","vdlg"].forEach(i=>{if(!$(i).hidden)closeDlg(i)});openCab("care")};
 
  
-const DDLG=["fragDlg","renDlg","welDlg"],DCLOSE={};
+const DDLG=["fragDlg","renDlg","welDlg","vecDlg"],DCLOSE={};
 function openD(id){lastFocus=document.activeElement;$(id).hidden=false;const b=$(id).querySelector("button:not(.dx)");if(b)b.focus()}
 function closeD(id){$(id).hidden=true;if(DCLOSE[id])DCLOSE[id]();if(lastFocus&&document.contains(lastFocus))lastFocus.focus()}
  

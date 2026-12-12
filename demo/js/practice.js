@@ -10,6 +10,6 @@ renderDeck=function(){
  $("deckSuits").innerHTML=SUITS.map(([k,t])=>`<button type="button" class="cat ${k===deckSuit?"on":""}" data-k="${k}" aria-pressed="${k===deckSuit}">${t}</button>`).join("");
  $("deckSuits").querySelectorAll("button").forEach(b=>b.onclick=()=>{deckSuit=b.dataset.k;renderDeck()});
  $("deck").innerHTML=all.map((c,i)=>{if(deckSuit!=="all"&&suitOf(i)!==deckSuit)return"";const n=(notes[i]||[]).length;
-  return `<button type="button" class="card got" data-i="${i}"><span class="r">${c.r}${n?`<span class="cnt">✎ ${n}</span>`:""}</span>${emblem(i)}<span class="nmc">${c.t}</span></button>`}).join("");
+  return `<button type="button" class="card got" data-i="${i}"><span class="r">${c.r}${n?`<span class="cnt">✎ ${n}</span>`:""}</span><span class="nmc">${c.t}</span></button>`}).join("");
  $("deck").querySelectorAll(".card").forEach(b=>b.onclick=()=>openCard(+b.dataset.i))};
 {const old=openCard;openCard=function(i){old(i);const b=$("dCard");b.querySelectorAll(".dm-em").forEach(x=>x.remove());$("dR").insertAdjacentHTML("afterend",emblem(i))}}
