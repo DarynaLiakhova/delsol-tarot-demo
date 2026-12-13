@@ -110,7 +110,7 @@ function renderTabs(){
  const top=document.querySelector(".top");top.classList.toggle("out",!role);
  const tabs=role==="master"
   ?[["mchats",`Переписки${chatsBadge()?`<span class="badge">${chatsBadge()}</span>`:""}`],["mstudents","Ученицы"],...(FREE?[]:[["mpay",`Оплаты${reqs().filter(r=>r.st==="wait").length?`<span class="badge">${reqs().filter(r=>r.st==="wait").length}</span>`:""}`]]),["mprog","Программа"],["mstats","Статистика"],["mqueue","Поиск"],["mech","Концепт"]]
-  :[...(PAL2?[["home","Главная"],["path","Библиотека"]]:[["path","Мой путь"]]),["deck","Колода"],["spreads",`Расклады${S&&S.spreads.some(x=>x.unreadS)?'<span class="badge">•</span>':""}`],["journal","Журнал"],["secrets","Секреты"]];
+  :[...(PAL2?[["home","Главная"],["path","Библиотека"]]:[["path","Мой путь"]]),["deck","Колода"],["spreads",`Расклады${S&&S.spreads.some(x=>x.unreadS)?'<span class="badge">•</span>':""}`],["journal","Журнал"],["secrets","Послание"]];
  const map={fresh:"path",casket:"secrets",lesson:"path",exam:"path",itogi:"path",welcome:"path",market:"mech",profile:""};
  const cv=map[curView()]||curView();
   

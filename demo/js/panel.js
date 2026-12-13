@@ -1,4 +1,4 @@
-const msgTo=(status,text)=>{const m=D().msg;m.status=status;if(text&&!m.text.trim())m.text=text;m.found=status==="draft"?m.found:FR.map((_,i)=>i);if(status!=="ok"){D().reward=null;D().casket=false}showView("secrets")};
+const msgTo=(status,text)=>{const m=D().msg;m.status=status;if(text&&!m.text.trim())m.text=text;if(status!=="ok"){D().reward=null;D().casket=false}else if(!D().reward&&m.request&&m.request.reward)D().reward=m.request.reward;showView("secrets")};
 const rewardTo=(r,c)=>{msgTo("ok",D_MESSAGE.answer);D().reward=r;D().casket=!!c};
 const refillSolar=()=>{const s=D().solar;if(s.bal<1500){const n=1500-s.bal;s.bal=1500;s.log.push({at:nowISO(),n,t:"Новые подписчики по твоему промокоду"})}};
 const STATES=[["Подписка и солары",[["sub-active","Активная подписка",()=>{if(D().sub.till<addDays(1))D().sub.till=addDays(18);openCab("sub")}],["sub-pays","История оплат",()=>{openCab("sub");$("subPays").scrollIntoView({block:"center"})}],["solar","Наличие соларов",()=>{refillSolar();openCab("solar")}],["renew-solar","Солары при продлении",()=>{refillSolar();openCab("sub");openRenew(true)}]]],

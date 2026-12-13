@@ -1,11 +1,4 @@
 const MST={draft:"Черновик",sent:"Отправлено на проверку",clarify:"Необходимо уточнение",ok:"Послание подтверждено"};
-const FR=D_MESSAGE.fragments;
-function openFrag(i){
- const f=FR[i];$("fragBox").innerHTML=`<button class="dx" type="button" data-x="fragDlg" aria-label="Закрыть">×</button><div class="lab"><i></i>Осколок ${ORDN[i]} из ${ORDN[FR.length-1]}</div><h3 id="fragT">Ты нашла часть послания</h3><div class="dm-shard big"><b>${esc(f.code)}</b></div><p>${esc(D_MESSAGE.hint)}.</p><div class="drow"><button class="btn" id="fragTake" type="button">Записать в послание</button></div>`;
- $("fragTake").onclick=()=>{const m=D().msg;if(!m.found.includes(i))m.found.push(i);persist();closeD("fragDlg");const s=$("lNotes").querySelector(".dm-sigil");if(s)openLessonNotes();toast(m.found.length===FR.length?"Все осколки собраны. Послание можно расшифровать":`Осколок ${ORDN[i]} записан в послание`)};
- openD("fragDlg")}
-function openLessonNotes(){const l=ST(L_stage).lessons[L_idx-1];$("lNotes").innerHTML=notesHTML(l);const t=$("toSec");if(t)t.onclick=()=>showView("secrets")}
-
 function renderSecrets(){
  const m=D().msg,R=D().reward,edit=m.status==="draft"||m.status==="clarify";
  $("secBody").innerHTML=`
@@ -21,7 +14,7 @@ function renderSecrets(){
  const keep=()=>{if(edit){m.text=$("msgText").value;persist()}};
  $("msgText").oninput=()=>{$("msgErr").hidden=true;keep()};
  if(edit){$("msgSave").onclick=()=>{keep();toast("Черновик сохранён")};
-  $("msgSend").onclick=()=>{keep();const left=FR.length-m.found.length,er=!m.text.trim()?"Сначала запиши свою расшифровку.":left?`Осталось найти ${left} ${plural(left,"осколок","осколка","осколков")}. Знак прячется на страницах уроков и новых материалов.`:"";if(er){$("msgErr").textContent=er;$("msgErr").hidden=false;$("msgText").focus();return}m.status="sent";persist();renderSecrets();toast("Послание отправлено Лене")}}
+  $("msgSend").onclick=()=>{keep();const er=!m.text.trim()?"Сначала запиши свою расшифровку.":"";if(er){$("msgErr").textContent=er;$("msgErr").hidden=false;$("msgText").focus();return}openRewardGate()}}
  $("secBody").querySelectorAll(".rw[tabindex]").forEach(c=>{const f=()=>{$("secBody").querySelectorAll(".rw.on").forEach(x=>x!==c&&x.classList.remove("on"));c.classList.add("on")};c.onclick=f;c.onkeydown=e=>{if((e.key==="Enter"||e.key===" ")&&e.target===c){e.preventDefault();f()}}});
  $("secBody").querySelectorAll("[data-take]").forEach(b=>b.onclick=e=>{e.stopPropagation();takeReward(b.dataset.take)});
  const ra=$("rwAct");if(ra)ra.onclick=()=>rewardAct(R)}
@@ -29,6 +22,20 @@ function rewardAct(id){const r=D_REWARDS.find(x=>x.id===id);askWith(`Моя на
 function takeReward(id){if(D().reward)return;const r=D_REWARDS.find(x=>x.id===id);D().reward=id;persist();renderSecrets();
  showReward({r:r.num,t:r.t},"Твоя награда",r.t,r.done,[[r.act[0],()=>rewardAct(id)],["Остаться здесь",()=>$("rewards").scrollIntoView({block:"center"})]])}
 DVIEW.secrets=renderSecrets;
+
+
+
+const rwCard=(r,k,pk)=>{const on=r.id===pk;return `<div class="rw-card${on?" open sel":""}" data-k="${k}"><span class="rc-in"><button type="button" class="rc-back" aria-label="Награда ${r.num}: перевернуть карту"${on?' tabindex="-1" aria-hidden="true"':""}><i aria-hidden="true"></i></button><span class="rc-face"><b>${esc(r.t).replace("Del’ Sol’ Tarot","Del’&nbsp;Sol’&nbsp;Tarot")}</b><p>${esc(r.d)}</p><button type="button" class="rc-pick" aria-pressed="${on}"${on?"":' tabindex="-1"'}>${on?"✓ Выбрано":"Выбрать"}</button></span></span></div>`};
+function rwPickShow(){const pk=D().msg.pick,r=pk&&D_REWARDS.find(x=>x.id===pk);
+ $("rwPick").innerHTML=r?`Твой выбор: <b>${esc(r.t)}</b>`:"Переверни карты и выбери одну награду";$("rwSend").disabled=!r;
+ $("rwBacks").querySelectorAll(".rw-card").forEach(c=>{const on=D_REWARDS[+c.dataset.k].id===pk,b=c.querySelector(".rc-pick");c.classList.toggle("sel",on);b.setAttribute("aria-pressed",on);b.textContent=on?"✓ Выбрано":"Выбрать"})}
+function openRewardGate(){const pk=D().msg.pick;$("rwBacks").innerHTML=D_REWARDS.map((r,k)=>rwCard(r,k,pk)).join("");rwPickShow();openD("rwDlg");
+ if(!$("rwSend").disabled)$("rwSend").focus();else{const h=$("rwDT");h.tabIndex=-1;h.focus()}}
+{const d=$("rwDlg");
+ d.addEventListener("click",e=>{const b=e.target.closest("#rwBacks .rc-back"),p=e.target.closest("#rwBacks .rc-pick");
+  if(b){const c=b.closest(".rw-card");if(c.classList.contains("open"))return;c.classList.add("open");b.tabIndex=-1;b.setAttribute("aria-hidden","true");const q=c.querySelector(".rc-pick");q.removeAttribute("tabindex");if(e.detail===0)q.focus();return}
+  if(p){const c=p.closest(".rw-card");D().msg.pick=D_REWARDS[+c.dataset.k].id;persist();rwPickShow()}});
+ $("rwSend").onclick=()=>{const m=D().msg;if(!m.pick)return;m.request={text:m.text,reward:m.pick,at:new Date().toISOString()};m.status="sent";persist();closeD("rwDlg");renderSecrets();toast("Послание отправлено Лене")}}
 
  
  

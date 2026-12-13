@@ -15,7 +15,7 @@ function demoSeed(){
  const spreads=u.spreads,ids=f=>spreads.filter(x=>x.kind==="spread"&&x.sentAt&&f(x)).map(x=>x.id),start=atDays(p.careDays,0);
  const notes={};Object.entries(u.notes).forEach(([i,l])=>notes[i]=l.map(([d,t])=>({d:fmt(atDays(d,12)),t,at:atDays(d,12)})));
  const user=Object.assign(mkU(u.id,u.name,u.email,7,1,[],p.subDays,-74,0,{openAll:true,done:false,passed:[],tested:[]}),u,{notes,demo:{v:DEMO_V,
-  msg:{status:"draft",note:"",text:"",found:D_MESSAGE.fragments.flatMap((f,i)=>f.found?[i]:[]),remark:""},reward:null,casket:false,
+  msg:{status:"draft",note:"",text:"",remark:""},reward:null,casket:false,
   sub:{till:days(p.subDays)},solar:{bal:p.solar.reduce((a,x)=>a+x[1],0),log:p.solar.map(([d,n,t])=>({at:atDays(d,12),n,t}))},
   care:{ids:ids(x=>x.sentAt>=start),skip:ids(x=>x.sentAt<start)},
   lnotes:demoNotes(),drafts:{},prog:PROG,...demoPath(p)}});

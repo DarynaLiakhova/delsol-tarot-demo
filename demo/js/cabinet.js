@@ -1,7 +1,7 @@
 const CABS=[["sub","Моя подписка"],["solar","Солары и промокод"],["care","Личное сопровождение"],["shop","Услуги и колода"],["data","Мои данные"]];
 let cabTab="sub";
  
-const NAVS=[["home","Главная"],["path","Библиотека"],["deck","Колода"],["spreads","Расклады"],["journal","Журнал"],["secrets","Секреты"]];
+const NAVS=[["home","Главная"],["path","Библиотека"],["deck","Колода"],["spreads","Расклады"],["journal","Журнал"],["secrets","Послание"]];
 function cabMenu(){return NAVS.map(([v,t])=>`<button role="menuitem" type="button" class="um-mob" data-nav="${v}">${t}</button>`).join("")+'<div class="um-mob um-sep" role="separator"></div>'
  +'<button type="button" class="um-mob um-lab" id="umCabT" aria-expanded="false" aria-controls="umCab"><span>Личный кабинет</span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'
  +'<div class="um-cab" id="umCab"><div>'+CABS.map(([k,t])=>`<button role="menuitem" type="button" data-cab="${k}">${t}</button>`).join("")+'</div></div>'}

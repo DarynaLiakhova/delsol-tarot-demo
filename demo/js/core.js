@@ -36,7 +36,7 @@ const DVIEW={};
 openPay=function(){["fdlg","qdlg","vdlg"].forEach(i=>{if(!$(i).hidden)closeDlg(i)});openCab("care")};
 
  
-const DDLG=["fragDlg","renDlg","welDlg","vecDlg"],DCLOSE={};
+const DDLG=["renDlg","welDlg","vecDlg","rwDlg"],DCLOSE={};
 function openD(id){lastFocus=document.activeElement;$(id).hidden=false;const b=$(id).querySelector("button:not(.dx)");if(b)b.focus()}
 function closeD(id){$(id).hidden=true;if(DCLOSE[id])DCLOSE[id]();if(lastFocus&&document.contains(lastFocus))lastFocus.focus()}
  
