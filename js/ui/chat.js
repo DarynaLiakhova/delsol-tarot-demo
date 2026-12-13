@@ -5,7 +5,7 @@ const TK1='<svg viewBox="0 0 18 12" width="16" height="11" aria-label="Дост�
 const TK2='<svg viewBox="0 0 18 12" width="16" height="11" aria-label="Прочитано"><path d="M1.5 6.5l3.5 3.5 7-8M7.5 9.5l.6.5 7-8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const PIN_SVG='<svg class="pin-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 3h6l-1 6 3 3v2h-4v6l-1 1-1-1v-6H7v-2l3-3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
 const hueOf=s=>{let h=0;for(const c of String(s||""))h=(h*31+c.charCodeAt(0))%360;return h};
-const FINE=()=>{try{return matchMedia("(pointer:fine)").matches||matchMedia("(any-pointer:fine)").matches}catch(e){return false}};
+const FINE=()=>{try{return matchMedia("(pointer:fine)").matches&&!matchMedia("(any-pointer:coarse)").matches}catch(e){return false}};
 const autoH=t=>{t.style.height="auto";t.style.height=Math.min(t.scrollHeight,160)+"px"};
 let pinOpen=false;
 function waveBars(seed){let h=0;for(const c of String(seed||"v"))h=(h*33+c.charCodeAt(0))>>>0;let s="";
@@ -65,7 +65,7 @@ const EMO=["😊","😂","🥲","😍","🥰","😘","🤗","🤔","😮","😢"
 const MAX_IMGS=5,MAX_VID=50*1024*1024;
 function albumHTML(m){
  const ims=[m.img,...(m.more||[])].filter(Boolean),vs=m.vids||[],n=ims.length+vs.length;if(!n)return "";
- const cells=ims.map((d,j)=>`<img class="msg-img" src="${mURL(d)}" alt="Фото" loading="lazy" tabindex="0" data-mk="${esc(m.at)}|i${j}">`).concat(vs.map((v,j)=>`<span class="msg-vid vthumb" role="button" tabindex="0" aria-label="Открыть видео" data-mk="${esc(m.at)}|v${j}"><video muted playsinline preload="metadata" ${v.local?`src="${mURL(v.src)}#t=0.1"`:`data-path="${esc(v.path)}"`}></video><i aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5.5v13l11-6.5z" fill="#fff"/></svg></i></span>`));
+ const cells=ims.map((d,j)=>`<img class="msg-img" src="${mURL(d)}" alt="Фото" loading="lazy" tabindex="0" data-mk="${esc(m.at)}|i${j}">`).concat(vs.map((v,j)=>v.gone?`<span class="vid-miss">Видео недоступно</span>`:`<span class="msg-vid vthumb" role="button" tabindex="0" aria-label="Открыть видео" data-mk="${esc(m.at)}|v${j}"><video muted playsinline preload="metadata" ${v.local?`src="${mURL(v.src)}#t=0.1"`:`data-path="${esc(v.path)}"`}></video><i aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5.5v13l11-6.5z" fill="#fff"/></svg></i></span>`));
  return n===1?cells[0]:`<div class="album n${Math.min(n,4)}">${cells.join("")}</div>`;
 }
  
@@ -88,7 +88,7 @@ function withVids(fn){
   const pc=Math.round(p*100);el.querySelector(".upl-t").textContent=pc<100?`Видео загружается… ${pc}%`:"Почти готово…";el.querySelector("i").style.width=pc+"%"};
  if(CLOUD)prog(0);
  Promise.all(vs.map(v=>uploadVid(v.file,prog))).then(list=>{vidBusy=false;cDraft.upl=list;fn()},e=>{vidBusy=false;if(b)b.classList.remove("busy");const box=$("cImgBox");if(box){box.classList.remove("uploading");const el=box.querySelector(".upl");if(el)el.remove()}
-  toast(e&&e.status===413?"Видео слишком большое, максимум 50 МБ":e&&(e.status===400||e.status===404)?"Хранилище не приняло видео"+(e.message&&/mime|type/i.test(e.message)?": такой формат не поддерживается":"")+". Попробуй ещё раз или другой файл":e&&e.timeout?"Загрузка видео оборвалась: слишком медленный интернет. Нажми отправить ещё раз":"Не получилось загрузить видео. Проверь интернет и нажми отправить ещё раз")});
+  toast(e&&e.msg?e.msg:e&&e.status===413?"Видео слишком большое, максимум 50 МБ":e&&(e.status===400||e.status===404)?"Хранилище не приняло видео"+(e.message&&/mime|type/i.test(e.message)?": такой формат не поддерживается":"")+". Попробуй ещё раз или другой файл":e&&e.timeout?"Загрузка видео оборвалась: слишком медленный интернет. Нажми отправить ещё раз":"Не получилось загрузить видео. Проверь интернет и нажми отправить ещё раз")});
 }
 function mountChatRec(x){
  const ta=$("cTxt");if(!ta){RC=null;return}
@@ -107,8 +107,8 @@ function mountChatRec(x){
  $("cPhoto").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("cPhotoIn").click()}};
  $("cPhotoIn").onchange=e=>{const fs=[...e.target.files];e.target.value="";let skip=0,pend=0;
   fs.forEach(f=>{
-   if(f.type.startsWith("video/")){if(cDraft.vids.length){toast("Можно одно видео в сообщении");return}if(f.size>MAX_VID){toast("Видео больше 50 МБ, такое не отправить");return}cDraft.vids.push({file:f,url:URL.createObjectURL(f),name:f.name});drawAtt();if(FINE())ta.focus();return}
-   if(f.type.startsWith("image/")){if(cDraft.imgs.length+pend>=MAX_IMGS){skip++;return}pend++;readPhoto(f,d=>{pend--;if(cDraft.imgs.length<MAX_IMGS)cDraft.imgs.push(d);saveImgs();drawAtt();if(FINE())ta.focus()})}
+   if(f.type.startsWith("video/")||!f.type&&VID_EXT.test(f.name)){if(cDraft.vids.length){toast("Можно одно видео в сообщении");return}if(f.size>MAX_VID){toast("Видео больше 50 МБ, такое не отправить");return}cDraft.vids.push({file:f,url:URL.createObjectURL(f),name:f.name});drawAtt();if(FINE())ta.focus();return}
+   if(!f.type.startsWith("image/")){toast("Можно прикрепить только фото или видео");return}{if(cDraft.imgs.length+pend>=MAX_IMGS){skip++;return}pend++;readPhoto(f,d=>{pend--;if(cDraft.imgs.length<MAX_IMGS)cDraft.imgs.push(d);saveImgs();drawAtt();if(FINE())ta.focus()})}
   });
   if(skip)toast(`Можно до ${MAX_IMGS} фото в одном сообщении`)};
 
@@ -214,7 +214,7 @@ function pinBar(x){if(!x.pin)return "";const m=x.thread.find(mm=>pinIs(x,mm)&&!m
 function chatMedia(x){const L=[];
  if(x.img)L.push({k:"o",type:"img",src:x.img,at:x.sentAt||x.at,from:"student"});
  x.thread.forEach(m=>{if(m.del)return;[m.img,...(m.more||[])].filter(Boolean).forEach((d,j)=>L.push({k:`${m.at}|i${j}`,type:"img",src:d,at:m.at,from:m.from}));
-  (m.vids||[]).forEach((v,j)=>L.push({k:`${m.at}|v${j}`,type:"vid",v,at:m.at,from:m.from}))});
+  (m.vids||[]).forEach((v,j)=>!v.gone&&L.push({k:`${m.at}|v${j}`,type:"vid",v,at:m.at,from:m.from}))});
  return L}
 function openGallery(list,i){
  let g=$("galOv");if(!g){g=document.createElement("div");g.id="galOv";g.className="galov";g.setAttribute("role","dialog");g.setAttribute("aria-label","Просмотр фото и видео");

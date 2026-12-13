@@ -25,7 +25,7 @@ function navSave(v){
  const st={v,l:v==="lesson"?[L_stage,L_idx]:null,c:v==="profile"?cabTab:null,p:panelStage};
  if(old&&old.v===v&&String(old.l)===String(st.l)&&old.c===st.c)return;
  history[old?"pushState":"replaceState"](st,"")}
-addEventListener("popstate",e=>{if(S&&e.state&&e.state.v)navGo(e.state)});
+addEventListener("popstate",e=>{if(typeof nePop==="function"&&nePop())return;if(S&&e.state&&e.state.v)navGo(e.state)});
 
  
 const DVIEW={};

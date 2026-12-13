@@ -11,8 +11,8 @@
 <meta name="format-detection" content="telephone=no">
 <title>Del’ Sol’ Tarot · Библиотека</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="theme.css?v=53f507d3">
-<link rel="stylesheet" href="app.css?v=53f507d3">
+<link rel="stylesheet" href="theme.css?v=3833569d">
+<link rel="stylesheet" href="app.css?v=3833569d">
 
 <header class="top"><div class="wrap">
   <div class="logo"><svg class='sunlogo' viewBox='-62 -62 124 124' aria-hidden='true'><defs><radialGradient id='sg1' cx='35%' cy='30%'><stop offset='0' stop-color='#fbe6a6'/><stop offset='.55' stop-color='#d9ad4f'/><stop offset='1' stop-color='#a57a28'/></radialGradient></defs>
@@ -149,8 +149,8 @@
 
 
 
-<link rel="stylesheet" href="chats.css?v=53f507d3">
-<link rel="stylesheet" href="demo/css/demo.css?v=53f507d3">
+<link rel="stylesheet" href="chats.css?v=3833569d">
+<link rel="stylesheet" href="demo/css/demo.css?v=3833569d">
 <section class="view" id="v-mchats" hidden>
   <div class="mchats-wrap">
     <aside class="mchats-list mch-panel">
@@ -621,43 +621,46 @@
 <div class="dlg" id="renDlg" hidden role="dialog" aria-modal="true" aria-labelledby="renT"><div class="dbox paybox" id="renBox"></div></div>
 <aside id="notesDock" hidden aria-labelledby="nkH"><header><div><h3 id="nkH">Мои заметки</h3><p id="nkTitle"></p></div><button type="button" class="dx" id="nkClose" aria-label="Закрыть заметки">×</button></header>
 <ul class="nk-l" id="nkList" tabindex="-1"></ul>
-<div class="nk-new"><textarea id="nkNew" aria-label="Новая заметка" placeholder="Новая заметка к этой лекции…"></textarea><p class="ferr" id="nkErr" hidden>Сначала напиши заметку.</p><button type="button" class="btn" id="nkAdd">Добавить заметку</button></div></aside>
+<div class="nk-new"><textarea id="nkNew" aria-label="Новая заметка" placeholder="Новая заметка к этой лекции…"></textarea><p class="ferr" id="nkErr" hidden>Сначала напиши заметку.</p><button type="button" class="btn" id="nkAdd">Добавить заметку</button></div><div class="nk-plus"><button type="button" class="btn ghost" id="nkPlus"></button></div></aside>
+<section id="nkEd" hidden role="dialog" aria-modal="true" aria-labelledby="neH"><header><button type="button" class="ne-back" id="neBack" aria-label="Назад к заметкам"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M11 6.5 5.5 12 11 17.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h3 id="neH">Новая заметка</h3></header><textarea id="neText" aria-label="Текст заметки" placeholder="Запиши главную мысль, вопрос к себе или пример из жизни…"></textarea><footer><p class="ferr" id="neErr" hidden>Сначала напиши заметку.</p><button type="button" class="btn" id="neSave">Сохранить</button></footer></section>
 <div class="dlg" id="vecDlg" hidden role="dialog" aria-modal="true" aria-labelledby="vecT"><div class="dbox paybox dm-vecbox"><div class="dm-dh"><h3 id="vecT">Твой вектор знаний</h3><button class="dx" type="button" data-x="vecDlg" aria-label="Закрыть">×</button></div><div id="vecBody"></div></div></div>
 <div class="dlg" id="rwDlg" hidden role="dialog" aria-modal="true" aria-labelledby="rwDT"><div class="dbox paybox dm-rwbox"><button class="dx" type="button" data-x="rwDlg" aria-label="Закрыть">×</button><div class="dm-gate"><h3 id="rwDT">Награда за расшифровку</h3><p>После подтверждения правильности послания ты сможешь получить одну из четырёх наград</p><div class="dm-backs" id="rwBacks"></div></div><p class="dm-rwpick" id="rwPick" aria-live="polite"></p><div class="drow dm-rwgo"><button class="btn" id="rwSend" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5 21 3Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span>Отправить Лене</span></button></div></div></div>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="demo/js/guard.js?v=53f507d3"></script>
-<script src="demo/data/library.js?v=53f507d3"></script>
-<script src="demo/data/fresh.js?v=53f507d3"></script>
-<script src="demo/data/cards.js?v=53f507d3"></script>
-<script src="demo/data/story.js?v=53f507d3"></script>
-<script src="demo/data/person.js?v=53f507d3"></script>
-<script src="demo/data/notes.js?v=53f507d3"></script>
+<script src="demo/js/guard.js?v=3833569d"></script>
+<script src="demo/data/library.js?v=3833569d"></script>
+<script src="demo/data/fresh.js?v=3833569d"></script>
+<script src="demo/data/cards.js?v=3833569d"></script>
+<script src="demo/data/story.js?v=3833569d"></script>
+<script src="demo/data/person.js?v=3833569d"></script>
+<script src="demo/data/notes.js?v=3833569d"></script>
 
-<script src="js/i18n/format.js?v=53f507d3"></script>
-<script src="js/ui/dom.js?v=53f507d3"></script>
-<script src="js/domain/content.js?v=53f507d3"></script>
-<script src="js/domain/rules.js?v=53f507d3"></script>
-<script src="js/data/store.js?v=53f507d3"></script>
-<script src="demo/js/seed.js?v=53f507d3"></script>
-<script src="js/data/sb-client.js?v=53f507d3"></script>
-<script src="js/data/sync.js?v=53f507d3"></script>
-<script src="js/ui/shell.js?v=53f507d3"></script>
-<script src="js/ui/student.js?v=53f507d3"></script>
-<script src="js/ui/spreads.js?v=53f507d3"></script>
-<script src="js/ui/chat.js?v=53f507d3"></script>
-<script src="js/ui/master.js?v=53f507d3"></script>
-<script src="js/ui/glue.js?v=53f507d3"></script>
-<script src="demo/js/core.js?v=53f507d3"></script>
-<script src="demo/js/player.js?v=53f507d3"></script>
-<script src="demo/js/library.js?v=53f507d3"></script>
-<script src="demo/js/home.js?v=53f507d3"></script>
-<script src="demo/js/cabinet.js?v=53f507d3"></script>
-<script src="demo/js/vector.js?v=53f507d3"></script>
-<script src="demo/js/secrets.js?v=53f507d3"></script>
-<script src="demo/js/practice.js?v=53f507d3"></script>
-<script src="demo/js/notes.js?v=53f507d3"></script>
-<script src="demo/js/panel.js?v=53f507d3"></script>
-<script src="js/ui/boot.js?v=53f507d3"></script>
+<script src="js/i18n/format.js?v=3833569d"></script>
+<script src="js/ui/dom.js?v=3833569d"></script>
+<script src="js/domain/content.js?v=3833569d"></script>
+<script src="js/domain/rules.js?v=3833569d"></script>
+<script src="js/data/store.js?v=3833569d"></script>
+<script src="demo/js/seed.js?v=3833569d"></script>
+<script src="js/data/sb-client.js?v=3833569d"></script>
+<script src="js/data/sync.js?v=3833569d"></script>
+<script src="js/ui/shell.js?v=3833569d"></script>
+<script src="js/ui/student.js?v=3833569d"></script>
+<script src="js/ui/spreads.js?v=3833569d"></script>
+<script src="js/ui/chat.js?v=3833569d"></script>
+<script src="js/ui/master.js?v=3833569d"></script>
+<script src="js/ui/glue.js?v=3833569d"></script>
+<script src="demo/js/core.js?v=3833569d"></script>
+<script src="demo/js/player.js?v=3833569d"></script>
+<script src="demo/js/library.js?v=3833569d"></script>
+<script src="demo/js/home.js?v=3833569d"></script>
+<script src="demo/js/cabinet.js?v=3833569d"></script>
+<script src="demo/js/vector.js?v=3833569d"></script>
+<script src="demo/js/secrets.js?v=3833569d"></script>
+<script src="demo/js/practice.js?v=3833569d"></script>
+<script src="demo/js/notes.js?v=3833569d"></script>
+<script src="demo/js/chatfix.js?v=3833569d"></script>
+<script src="demo/js/spfilter.js?v=3833569d"></script>
+<script src="demo/js/panel.js?v=3833569d"></script>
+<script src="js/ui/boot.js?v=3833569d"></script>
 
 </html>
